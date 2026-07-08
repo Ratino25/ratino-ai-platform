@@ -2,6 +2,8 @@ from .repository import FinanceRepository
 from .dto import StockPrice, CompanyProfile
 from .history import HistoryService
 from .financials import FinancialService
+from .fundamental import FundamentalService
+from .indicator import IndicatorService
 
 
 class FinanceService:
@@ -10,12 +12,12 @@ class FinanceService:
         self.repository = FinanceRepository()
         self.history = HistoryService()
         self.financial = FinancialService()
+        self.fundamental = FundamentalService()
+        self.indicator = IndicatorService()
 
     def get_price(self, symbol: str) -> StockPrice:
 
-        stock = self.repository.get_stock(symbol)
-
-        info = stock.info
+        info = self.repository.get_info(symbol)
 
         return StockPrice(
             symbol=symbol,
@@ -27,9 +29,7 @@ class FinanceService:
 
     def get_profile(self, symbol: str) -> CompanyProfile:
 
-        stock = self.repository.get_stock(symbol)
-
-        info = stock.info
+        info = self.repository.get_info(symbol)
 
         return CompanyProfile(
             symbol=symbol,
@@ -62,3 +62,16 @@ class FinanceService:
 
     def get_cashflow(self, symbol: str):
         return self.financial.cashflow(symbol)
+    
+    def get_fundamental(self, symbol: str):
+        return self.fundamental.get(symbol)
+    
+    def get_indicator(
+        self,
+        symbol: str,
+        period: str = "6mo",
+    ):
+        return self.indicator.calculate(
+            symbol,
+            period,
+        )

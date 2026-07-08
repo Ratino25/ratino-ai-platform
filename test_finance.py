@@ -41,3 +41,49 @@ print("=" * 60)
 print("CASHFLOW")
 print("=" * 60)
 print(service.get_cashflow("BBCA").head())
+
+print()
+
+print("=" * 60)
+print("FUNDAMENTAL")
+print("=" * 60)
+
+fundamental = service.get_fundamental("BBCA")
+
+for key, value in fundamental.items():
+    print(f"{key:25}: {value}")
+    
+
+print()
+
+print("=" * 80)
+print("TECHNICAL INDICATORS")
+print("=" * 80)
+
+indicator = service.get_indicator("BBCA")
+
+print(
+    indicator[
+        [
+            "Date",
+            "Close",
+            "SMA20",
+            "SMA50",
+            "EMA20",
+            "RSI",
+            "MACD",
+            "MACD_SIGNAL",
+            "BB_HIGH",
+            "BB_LOW",
+        ]
+    ].tail()
+)
+
+
+from plugins.finance.analysis import AnalysisService
+
+analysis = AnalysisService()
+
+result = analysis.analyze("BBCA")
+
+print(result)

@@ -1,25 +1,24 @@
-import pandas as pd
+from pandas import DataFrame
 
-from .provider import YahooFinanceProvider
+from .repository import FinanceRepository
 
 
 class HistoryService:
 
     def __init__(self):
-        self.provider = YahooFinanceProvider()
+        self.repository = FinanceRepository()
 
     def get(
         self,
         symbol: str,
         period: str = "1y",
         interval: str = "1d",
-    ) -> pd.DataFrame:
+    ) -> DataFrame:
 
-        stock = self.provider.get_stock(symbol)
-
-        history = stock.history(
-            period=period,
-            interval=interval,
+        history = self.repository.get_history(
+            symbol,
+            period,
+            interval,
         )
 
         history.reset_index(inplace=True)

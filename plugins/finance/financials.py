@@ -1,28 +1,18 @@
 from pandas import DataFrame
 
-from .provider import YahooFinanceProvider
+from .repository import FinanceRepository
 
 
 class FinancialService:
 
     def __init__(self):
-        self.provider = YahooFinanceProvider()
+        self.repository = FinanceRepository()
 
     def income_statement(self, symbol: str) -> DataFrame:
-
-        stock = self.provider.get_stock(symbol)
-
-        return stock.financials
+        return self.repository.get_financials(symbol)
 
     def balance_sheet(self, symbol: str) -> DataFrame:
-
-        stock = self.provider.get_stock(symbol)
-
-        return stock.balance_sheet
+        return self.repository.get_balance_sheet(symbol)
 
     def cashflow(self, symbol: str) -> DataFrame:
-
-        stock = self.provider.get_stock(symbol)
-
-        return stock.cashflow
-    
+        return self.repository.get_cashflow(symbol)
