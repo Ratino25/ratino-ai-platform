@@ -1,6 +1,7 @@
 from .repository import FinanceRepository
 from .dto import StockPrice, CompanyProfile
 from .history import HistoryService
+from .financials import FinancialService
 
 
 class FinanceService:
@@ -8,6 +9,7 @@ class FinanceService:
     def __init__(self):
         self.repository = FinanceRepository()
         self.history = HistoryService()
+        self.financial = FinancialService()
 
     def get_price(self, symbol: str) -> StockPrice:
 
@@ -51,3 +53,12 @@ class FinanceService:
             period,
             interval,
         )
+
+    def get_income_statement(self, symbol: str):
+        return self.financial.income_statement(symbol)
+
+    def get_balance_sheet(self, symbol: str):
+        return self.financial.balance_sheet(symbol)
+
+    def get_cashflow(self, symbol: str):
+        return self.financial.cashflow(symbol)
