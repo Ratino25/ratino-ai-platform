@@ -2,6 +2,14 @@ from plugins.finance.service import FinanceService
 
 service = FinanceService()
 
-stock = service.get_price("BBCA")
+print("=" * 60)
+print("PRICE")
+print("=" * 60)
+print(service.get_price("BBCA").model_dump())
 
-print(stock.model_dump_json(indent=4))
+print()
+
+print("=" * 60)
+print("PROFILE")
+print("=" * 60)
+print(service.get_profile("BBCA").model_dump())
